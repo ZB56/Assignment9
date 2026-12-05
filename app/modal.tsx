@@ -54,6 +54,16 @@ export default function ModalScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
+  /** Clears any old error as soon as the user starts fixing a field. */
+  const onChangeName = (text: string) => {
+    setName(text);
+    if (error) setError('');
+  };
+  const onChangeEmail = (text: string) => {
+    setEmail(text);
+    if (error) setError('');
+  };
+
   /** READ ONE ROW: fill the fields with the user being edited. */
   const loadData = async () => {
     try {
@@ -148,7 +158,7 @@ export default function ModalScreen() {
             placeholder="e.g. Boomer Sooner"
             placeholderTextColor={OU.muted}
             value={name}
-            onChangeText={setName}
+            onChangeText={onChangeName}
             autoCapitalize="words"
             returnKeyType="next"
           />
@@ -159,7 +169,7 @@ export default function ModalScreen() {
             placeholder="e.g. boomer@ou.edu"
             placeholderTextColor={OU.muted}
             value={email}
-            onChangeText={setEmail}
+            onChangeText={onChangeEmail}
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
